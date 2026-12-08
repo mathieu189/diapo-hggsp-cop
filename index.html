@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Les COP : une gouvernance climatique mondiale impossible ?</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{
+  --bg:#07161d; --bg2:#0d2530; --ink:#f3efe6; --mute:#9fb3ba; --line:#24424e;
+  --c1:#5cc8d7; --c2:#b9dc55; --c3:#ff7a45; --hot:#ff4d3d; --cold:#4aa3ff; --acc:var(--c1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#03090c;overflow:hidden;font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;color:var(--ink)}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:0 0;background:radial-gradient(1200px 700px at 78% 18%,#123542 0%,var(--bg) 60%);overflow:hidden}
+#fx{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+.slide{position:absolute;inset:0;padding:70px 90px 110px;opacity:0;visibility:hidden;transform:translateX(60px) scale(.985);transition:opacity .55s ease,transform .55s ease,visibility 0s .55s}
+.slide.cur{opacity:1;visibility:visible;transform:none;transition:opacity .55s ease,transform .55s ease}
+.slide.past{transform:translateX(-60px) scale(.985)}
+.kicker{font-size:22px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);font-weight:700;display:flex;align-items:center;gap:14px}
+.kicker i{display:inline-block;width:44px;height:3px;background:var(--acc);border-radius:2px}
+h1{font-size:76px;line-height:1.04;font-weight:800;letter-spacing:-.02em}
+h2{font-size:50px;line-height:1.08;font-weight:800;letter-spacing:-.015em;margin-top:14px;max-width:1300px}
+h2 em,h1 em{font-style:normal;color:var(--acc)}
+p,li{font-size:28px;line-height:1.38}
+.mute{color:var(--mute)}
+[data-s]{opacity:0;transform:translateY(22px);transition:opacity .5s ease,transform .5s ease;pointer-events:none}
+[data-s].on{opacity:1;transform:none;pointer-events:auto}
+.card{background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:22px;padding:19px 26px;backdrop-filter:blur(3px)}
+.card p{font-size:25px;line-height:1.34}
+.card h3{font-size:22px;text-transform:uppercase;letter-spacing:.12em;color:var(--acc);margin-bottom:8px}
+.big{font-size:74px;font-weight:800;line-height:1;letter-spacing:-.02em}
+.big small{font-size:30px;font-weight:600;margin-left:6px}
+.row{display:flex;gap:26px}
+.col{display:flex;flex-direction:column;gap:16px}
+.key{color:var(--acc);font-weight:700}
+.word{display:inline-block;background:var(--acc);color:#06232b;font-weight:800;border-radius:10px;padding:2px 12px}
+.def{border-left:5px solid var(--acc);padding:2px 0 2px 20px;font-size:23px}
+.def b{color:var(--acc)}
+button{font:inherit;color:inherit;cursor:pointer}
+.chip{white-space:nowrap;border:2px solid var(--line);background:rgba(255,255,255,.04);border-radius:999px;padding:8px 18px;font-size:20px;font-weight:600;transition:.25s}
+.chip:hover{border-color:var(--acc)}
+.chip.sel{background:var(--acc);border-color:var(--acc);color:#06232b}
+/* chrome */
+#bar{position:absolute;left:0;bottom:0;height:8px;width:100%;background:#0a1e26}
+#bar b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cold),#7fd4c0,#f3d15c,var(--c3),var(--hot));transition:width .6s ease}
+#foot{position:absolute;left:90px;right:90px;bottom:34px;display:flex;justify-content:space-between;align-items:center;font-size:20px;color:var(--mute)}
+#dots{display:flex;gap:10px}
+#dots button{width:34px;height:10px;border-radius:6px;border:0;background:#22404b;transition:.3s}
+#dots button.on{background:var(--acc);width:60px}
+#nav{display:flex;gap:10px;align-items:center}
+#nav button{width:54px;height:54px;border-radius:50%;border:2px solid var(--line);background:rgba(255,255,255,.05);font-size:26px}
+#nav button:hover{border-color:var(--acc);color:var(--acc)}
+#clock{position:absolute;right:90px;top:34px;font-size:26px;font-variant-numeric:tabular-nums;font-weight:700;padding:6px 16px;border-radius:12px;border:2px solid var(--line);display:none}
+#clock.show{display:block}#clock.warn{color:#f3d15c;border-color:#f3d15c}#clock.over{color:var(--hot);border-color:var(--hot)}
+#help{position:absolute;left:90px;top:16px;font-size:17px;color:#6f8a93;transition:opacity .6s}
+#menu{position:absolute;inset:0;background:rgba(3,12,16,.94);display:none;padding:90px;z-index:20}
+#menu.show{display:block}
+#menu h2{margin-bottom:30px}
+#menu .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+#menu .grid button{text-align:left;padding:24px;border-radius:18px;border:2px solid var(--line);background:rgba(255,255,255,.04);font-size:25px;font-weight:600;min-height:120px}
+#menu .grid button:hover{border-color:var(--c1)}
+#menu .grid span{display:block;font-size:18px;color:var(--mute);letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
+/* intro */
+.slide#s0{padding-top:52px}
+#s0 .earth{position:absolute;right:-170px;top:20px;width:760px;height:760px}
+#s0 .spin{transform-origin:380px 380px;animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#s0 .halo{animation:heat 7s ease-in-out infinite alternate}
+@keyframes heat{from{stroke:var(--cold);opacity:.5}to{stroke:var(--hot);opacity:.95}}
+.plan{display:flex;gap:18px;margin-top:26px}
+.plan div{flex:1;border-radius:16px;padding:10px 20px;border:2px solid;font-size:23px;font-weight:700;background:rgba(7,22,29,.85)}
+.plan span{display:block;font-size:15px;letter-spacing:.14em;text-transform:uppercase;opacity:.8;margin-bottom:4px}
+/* hemicycle */
+.hemi circle{fill:#3b5a66;transition:fill .5s,r .5s}
+.hemi circle.hl{fill:var(--acc)}
+.hemi circle.no{fill:var(--hot)}
+.hemi circle.yes{fill:var(--c2)}
+/* consensus */
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:14px;border-radius:8px;background:linear-gradient(90deg,var(--c2),#f3d15c,var(--hot));outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:44px;border-radius:50%;background:#fff;border:6px solid var(--bg);box-shadow:0 0 0 3px #fff;cursor:grab}
+input[type=range]::-moz-range-thumb{width:34px;height:34px;border-radius:50%;background:#fff;border:6px solid var(--bg);cursor:grab}
+#verdict{font-size:40px;font-weight:800;border-radius:16px;padding:10px 26px;display:inline-block;transition:.3s}
+#verdict.ok{background:var(--c2);color:#122006}#verdict.ko{background:var(--hot);color:#fff}
+/* timeline */
+#tl{position:relative;height:150px;margin-top:34px}
+#tl .axis{position:absolute;left:0;right:0;top:58px;height:4px;background:var(--line);border-radius:2px}
+#tl .axis b{position:absolute;left:0;top:0;height:100%;background:var(--acc);border-radius:2px;transition:width .6s ease}
+#tl button{position:absolute;top:36px;transform:translateX(-50%);border:0;background:none;text-align:center;width:150px}
+#tl button i{display:block;width:26px;height:26px;border-radius:50%;margin:10px auto 12px;background:var(--bg);border:4px solid var(--mute);transition:.3s}
+#tl button.sel i{background:var(--acc);border-color:var(--acc);transform:scale(1.5);box-shadow:0 0 0 10px rgba(185,220,85,.18)}
+#tl button.star i{border-color:var(--acc)}
+#tl button span{font-size:21px;font-weight:700;color:var(--mute);display:block}
+#tl button.sel span{color:var(--ink)}
+#tl button small{position:absolute;top:-22px;left:0;right:0;font-size:17px;color:var(--mute)}
+#tlcard{margin-top:26px;min-height:300px;display:grid;grid-template-columns:330px 1fr;gap:34px;align-items:center}
+#tlcard .yr{font-size:120px;font-weight:800;line-height:.9;color:var(--acc);letter-spacing:-.04em}
+#tlcard .pl{font-size:26px;color:var(--mute);margin-top:8px}
+#tlcard ul{list-style:none}#tlcard li{padding-left:34px;position:relative;margin:10px 0;font-size:29px}
+#tlcard li:before{content:"";position:absolute;left:0;top:14px;width:16px;height:16px;border-radius:50%;background:var(--acc)}
+/* thermo */
+.thermo{width:230px;flex:none;position:relative}
+.scale{position:relative;height:150px;margin:50px 60px 0}
+.scale .track{position:absolute;left:0;right:0;top:84px;height:26px;border-radius:13px;background:linear-gradient(90deg,var(--cold),#7fd4c0 25%,#f3d15c 50%,var(--c3) 75%,var(--hot))}
+.scale .tick{position:absolute;top:120px;font-size:19px;color:var(--mute);width:80px;margin-left:-40px;text-align:center;white-space:nowrap}
+.mk{position:absolute;top:0;margin-left:-120px;text-align:center;width:240px}
+.mk b{display:block;font-size:34px;font-weight:800}
+.mk span{font-size:19px;color:var(--mute);display:block}
+.mk:after{content:"";position:absolute;left:50%;top:72px;width:4px;height:50px;background:#fff;margin-left:-2px;border-radius:2px}
+.mk.low{top:112px}.mk.low:after{top:-30px;height:30px}
+.bars{display:flex;align-items:flex-end;gap:26px;height:210px}
+.bars div{flex:1;text-align:center;font-size:20px;color:var(--mute)}
+.bars i{display:block;margin:0 auto 10px;width:100%;border-radius:12px 12px 0 0;background:var(--acc);height:0;transition:height 1.1s cubic-bezier(.2,.8,.2,1)}
+.bars b{display:block;color:var(--ink);font-size:30px}
+.dotgrid{display:flex;flex-wrap:wrap;gap:4px;width:100%}
+.dotgrid i{width:9px;height:9px;border-radius:50%;background:var(--hot)}
+.dotgrid.b i{background:var(--c1)}
+.sw{display:flex;gap:10px;margin-top:10px}
+.sw span{flex:1;text-align:center;border-radius:12px;padding:10px 4px;font-size:20px;font-weight:700;border:2px solid var(--line)}
+.sw span.in{background:rgba(185,220,85,.15);border-color:var(--c2);color:var(--c2)}
+.sw span.out{background:rgba(255,77,61,.15);border-color:var(--hot);color:var(--hot)}
+.balance{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:30px}
+.biblio p{font-size:20.5px;line-height:1.33;margin:0 0 13px;padding-left:34px;text-indent:-34px}
+.biblio i{font-style:italic}
+.biblio .u{color:var(--c1);word-break:break-all}
+</style>
+</head>
+<body>
+<div id="stage">
+<canvas id="fx" width="1600" height="900"></canvas>
+<div id="help">→ suivant · ← retour · M menu · T chrono · F plein écran</div>
+<div id="clock">00:00</div>
+
+<!-- 0 INTRO -->
+<section class="slide" id="s0" data-title="Introduction" data-part="Introduction" data-color="#5cc8d7">
+  <svg class="earth" viewBox="0 0 760 760">
+    <circle class="halo" cx="380" cy="380" r="330" fill="none" stroke-width="10"/>
+    <circle cx="380" cy="380" r="290" fill="#0f3442" stroke="#2b6072" stroke-width="2"/>
+    <g class="spin" fill="none" stroke="#3f8296" stroke-width="1.6" opacity=".8">
+      <ellipse cx="380" cy="380" rx="290" ry="290"/><ellipse cx="380" cy="380" rx="215" ry="290"/>
+      <ellipse cx="380" cy="380" rx="125" ry="290"/><ellipse cx="380" cy="380" rx="40" ry="290"/>
+      <ellipse cx="380" cy="380" rx="290" ry="215"/><ellipse cx="380" cy="380" rx="290" ry="125"/><ellipse cx="380" cy="380" rx="290" ry="40"/>
+    </g>
+  </svg>
+  <div style="max-width:960px;position:relative">
+    <div class="kicker"><i></i>HGGSP · Exposé format grand oral</div>
+    <h1 style="margin-top:18px;font-size:58px">Depuis les années 2010 : une gouvernance climatique mondiale <em>impossible&nbsp;?</em></h1>
+    <p class="mute" style="margin-top:10px;font-size:26px">Fonctionnement, réalisations et limites des COP</p>
+    <p data-s="1" style="margin-top:22px;font-size:25px"><span class="word">Novembre 2026</span>&nbsp; près de 200 pays se sont réunis à Antalya, en Turquie, pour la <b>COP31</b>… qui s'est terminée sans accord final.</p>
+    <div data-s="2" class="col" style="margin-top:18px;gap:10px">
+      <p class="def"><b>Gouvernance climatique mondiale</b> : la manière dont les États, avec d'autres acteurs, prennent ensemble des décisions pour protéger le climat.</p>
+      <p class="def"><b>COP</b> : « Conférence des Parties », la réunion annuelle des pays qui ont signé la convention de l'ONU sur le climat.</p>
+    </div>
+    <p data-s="3" style="margin-top:14px;font-size:28px;font-weight:700">Les COP permettent-elles vraiment aux pays de gérer ensemble le climat, ou est-ce une mission impossible&nbsp;?</p>
+  </div>
+  <div class="plan" data-s="4" style="position:absolute;left:90px;right:90px;bottom:104px">
+    <div style="border-color:var(--c1);color:var(--c1)"><span>Partie 1</span>Comment ça fonctionne</div>
+    <div style="border-color:var(--c2);color:var(--c2)"><span>Partie 2</span>Ce que les COP ont réussi</div>
+    <div style="border-color:var(--c3);color:var(--c3)"><span>Partie 3</span>Ce qui bloque</div>
+  </div>
+</section>
+
+<!-- 1 -->
+<section class="slide" id="s1" data-title="Une réunion mondiale chaque année" data-part="1 · Fonctionnement" data-color="#5cc8d7">
+  <div class="kicker"><i></i>Partie 1 · Fonctionnement · Argument 1</div>
+  <h2>Chaque année, <em>presque tous les pays</em> du monde autour de la même table</h2>
+  <div class="row" style="margin-top:22px;align-items:flex-start">
+    <div style="flex:none;width:700px">
+      <svg class="hemi" id="hemi1" viewBox="0 0 760 400" width="640" height="337" style="display:block;margin:0 auto"></svg>
+      <div style="display:flex;gap:8px;flex-wrap:nowrap;margin-top:14px;justify-content:center" id="groups" data-s="3">
+        <button class="chip" data-n="134">G77 + Chine</button>
+        <button class="chip" data-n="27">Union européenne</button>
+        <button class="chip" data-n="39">Petits États insulaires</button>
+        <button class="chip" data-n="198">Tous</button>
+      </div>
+      <p class="mute" id="ginfo" data-s="3" style="font-size:21px;margin-top:12px;min-height:58px;text-align:center">Cliquez sur un groupe : les pays négocient en équipes, selon leurs intérêts.</p>
+    </div>
+    <div class="col" style="flex:1">
+      <div class="card" data-s="1"><h3>Le point de départ</h3><p><b>1992</b>, Sommet de la Terre à Rio : l'ONU crée une convention sur le climat (la <b>CCNUCC</b>). Première COP en <b>1995</b>.</p></div>
+      <div class="card" data-s="2"><div class="big" style="font-size:50px"><span data-count="198">198</span><small>« Parties »</small></div><p style="margin-top:6px">197 États + l'Union européenne. Deux semaines de réunion, chaque année, dans un pays différent.</p></div>
+      <div class="card" data-s="4"><h3>Pas seulement des États</h3><p>Le <b>GIEC</b> (les scientifiques) donne les faits. ONG, entreprises, villes et peuples autochtones viennent aussi faire entendre leur voix.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="slide" id="s2" data-title="La règle du consensus" data-part="1 · Fonctionnement" data-color="#5cc8d7">
+  <div class="kicker"><i></i>Partie 1 · Fonctionnement · Argument 2</div>
+  <h2>Une règle simple mais lourde : <em>tout le monde doit être d'accord</em></h2>
+  <div class="row" style="margin-top:28px;align-items:flex-start">
+    <div class="col" style="flex:1">
+      <div class="card" data-s="1"><h3>Le consensus</h3><p>On ne vote pas. Un texte est adopté seulement si <b>aucun pays ne s'y oppose</b>. Un petit pays pèse autant qu'un grand.</p></div>
+      <div class="card" data-s="2" style="border-color:var(--c1)">
+        <h3>Essayez : jusqu'où peut aller le texte ?</h3>
+        <p id="ctext" style="font-size:28px;font-weight:700;min-height:76px;margin:4px 0 14px">« Chaque pays fait de son mieux »</p>
+        <input type="range" id="amb" min="1" max="5" value="1" step="1" aria-label="Ambition du texte">
+        <div style="display:flex;justify-content:space-between;font-size:19px;color:var(--mute);margin-top:10px"><span>Texte peu exigeant</span><span>Texte très exigeant</span></div>
+      </div>
+      <p data-s="3" style="font-size:26px"><span class="key">Conséquence :</span> on avance au rythme du pays le moins motivé. On parle du <b>« plus petit dénominateur commun »</b>.</p>
+    </div>
+    <div style="flex:none;width:700px;text-align:center" data-s="2">
+      <svg class="hemi" id="hemi2" viewBox="0 0 760 400" width="640" height="337"></svg>
+      <div id="verdict" class="ok">ADOPTÉ</div>
+      <p id="cnote" class="mute" style="font-size:22px;margin-top:12px;min-height:64px"></p>
+      <p class="mute" style="font-size:17px">Simulation simplifiée pour comprendre le mécanisme.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide" id="s3" data-title="2015 : l'accord de Paris" data-part="2 · Réalisations" data-color="#b9dc55">
+  <div class="kicker"><i></i>Partie 2 · Réalisations · Argument 1</div>
+  <h2>De l'échec de Copenhague à <em>l'accord de Paris</em> : un vrai tournant</h2>
+  <div id="tl" data-s="1"><div class="axis"><b id="tlfill"></b></div></div>
+  <div id="tlcard" class="card" data-s="1">
+    <div><div class="yr" id="tly"></div><div class="pl" id="tlp"></div></div>
+    <ul id="tll"></ul>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide" id="s4" data-title="Des résultats concrets" data-part="2 · Réalisations" data-color="#b9dc55">
+  <div class="kicker"><i></i>Partie 2 · Réalisations · Argument 2</div>
+  <h2>Des résultats concrets : <em>moins de réchauffement prévu</em>, plus d'argent, de nouveaux mots</h2>
+  <div class="row" style="margin-top:30px;align-items:stretch">
+    <div class="card" style="flex:1.15" data-s="1">
+      <h3>Le réchauffement prévu pour 2100</h3>
+      <div class="row" style="align-items:flex-end;gap:40px;margin-top:14px">
+        <div><p class="mute" style="font-size:21px">Avant l'accord de Paris</p><div class="big" style="color:var(--hot);font-size:56px;white-space:nowrap">+3 °C<small style="font-size:24px">et plus</small></div></div>
+        <div style="font-size:50px;color:var(--mute)">→</div>
+        <div><p class="mute" style="font-size:21px">Aujourd'hui, si les promesses sont tenues</p><div class="big" style="color:var(--c2);font-size:56px;white-space:nowrap">+2,3 à 2,5 °C</div></div>
+      </div>
+      <p style="margin-top:16px">La courbe a été baissée. C'est encore trop, mais sans les COP ce serait pire.</p>
+    </div>
+    <div class="card" style="flex:.85" data-s="2">
+      <h3>Argent promis au Sud, par an</h3>
+      <div class="bars" id="bars" style="height:200px;margin-top:10px">
+        <div><i data-h="42"></i><b>100 Md$</b>promis en 2009</div>
+        <div><i data-h="126"></i><b>300 Md$</b>promis en 2024, pour 2035</div>
+      </div>
+    </div>
+  </div>
+  <div class="row" style="margin-top:24px">
+    <div class="card" style="flex:1" data-s="3"><h3>2021 · Glasgow</h3><p>Le mot <b>« charbon »</b> écrit pour la première fois dans un texte de COP.</p></div>
+    <div class="card" style="flex:1" data-s="3"><h3>2022 · Charm el-Cheikh</h3><p>Un fonds pour les <b>« pertes et dommages »</b> des pays les plus touchés.</p></div>
+    <div class="card" style="flex:1" data-s="3"><h3>2023 · Dubaï</h3><p>Premier appel à <b>s'éloigner des énergies fossiles</b> (pétrole, gaz, charbon).</p></div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide" id="s5" data-title="Des promesses sans obligation" data-part="3 · Limites" data-color="#ff7a45">
+  <div class="kicker"><i></i>Partie 3 · Limites · Argument 1</div>
+  <h2>Des promesses, mais <em>aucune obligation</em> de les tenir</h2>
+  <div class="scale" data-s="1">
+    <div class="track"></div>
+    <span class="tick" style="left:0%">+1 °C</span><span class="tick" style="left:25%">+1,5</span><span class="tick" style="left:50%">+2</span><span class="tick" style="left:75%">+2,5</span><span class="tick" style="left:100%">+3 °C</span>
+    <div class="mk" style="left:25%" data-s="1"><b style="color:#7fd4c0">+1,5 °C</b><span>l'objectif de Paris</span></div>
+    <div class="mk" style="left:70%" data-s="2"><b style="color:var(--c3)">+2,3 à 2,5 °C</b><span>promesses tenues</span></div>
+    <div class="mk" style="left:90%" data-s="2"><b style="color:var(--hot)">+2,8 °C</b><span>politiques actuelles</span></div>
+  </div>
+  <div class="row" style="margin-top:90px">
+    <div class="card" style="flex:1" data-s="3"><h3>Pas de sanction</h3><p>Chaque pays fixe lui-même ses objectifs. S'il ne les respecte pas, <b>il ne risque rien</b> : ni amende, ni tribunal.</p></div>
+    <div class="card" style="flex:1" data-s="4"><div class="big" style="color:var(--c3)"><span data-count="57.7" data-dec="1">57,7</span><small>milliards de tonnes</small></div><p style="margin-top:6px">de gaz à effet de serre émis en 2024 : un <b>record</b>, malgré 30 ans de COP.</p></div>
+    <div class="card" style="flex:1" data-s="5"><h3>Des devoirs non rendus</h3><p>Fin septembre 2025, seulement <b>un tiers</b> des pays avaient rendu leurs nouveaux objectifs à l'heure.</p></div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide" id="s6" data-title="Des États divisés" data-part="3 · Limites" data-color="#ff7a45">
+  <div class="kicker"><i></i>Partie 3 · Limites · Argument 2</div>
+  <h2>Des pays <em>divisés</em> : chacun défend d'abord ses intérêts</h2>
+  <div class="row" style="margin-top:30px;align-items:stretch">
+    <div class="card" style="flex:1" data-s="1">
+      <h3>Nord contre Sud</h3>
+      <p>Les pays pauvres polluent peu mais souffrent le plus. Ils demandent de l'aide aux pays riches.</p>
+      <div class="bars" id="bars2" style="height:190px;margin-top:16px">
+        <div><i data-h="140" style="background:var(--c1)"></i><b>1 300 Md$</b>demandés</div>
+        <div><i data-h="32"></i><b>300 Md$</b>obtenus (2024)</div>
+      </div>
+    </div>
+    <div class="card" style="flex:1" data-s="2">
+      <h3>Les États-Unis, dedans puis dehors</h3>
+      <p>2<sup>e</sup> plus gros pollueur du monde. Leur position change avec chaque président.</p>
+      <div class="sw" style="margin-top:22px"><span class="in">2015<br>signent</span><span class="out">2017<br>annoncent leur sortie</span><span class="in">2021<br>reviennent</span><span class="out">2026<br>sortent</span></div>
+      <p style="margin-top:18px;font-size:24px" class="mute">En 2025, pour la première fois, aucune délégation officielle américaine à la COP.</p>
+    </div>
+    <div class="card" style="flex:1" data-s="3">
+      <h3>Le poids du pétrole</h3>
+      <p>COP28 aux Émirats, COP29 en Azerbaïdjan : deux pays qui vivent du pétrole et du gaz.</p>
+      <p style="font-size:21px;margin-top:14px"><b style="color:var(--hot);font-size:30px">1 602</b> lobbyistes des énergies fossiles à la COP30</p>
+      <div class="dotgrid" id="dg1" style="margin:6px 0 12px"></div>
+      <p style="font-size:21px"><b style="color:var(--c1);font-size:30px">1 061</b> délégués des 10 pays les plus menacés</p>
+      <div class="dotgrid b" id="dg2" style="margin-top:6px"></div>
+      <p class="mute" style="font-size:15px;margin-top:8px">1 point = 10 personnes</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide" id="s7" data-title="Conclusion" data-part="Conclusion" data-color="#f3d15c">
+  <div class="kicker"><i></i>Conclusion</div>
+  <h2>Impossible ? <em>Non.</em> Mais lente, fragile et incomplète.</h2>
+  <div class="balance">
+    <div class="card" data-s="1" style="border-color:var(--c2)"><h3 style="color:var(--c2)">Ce qui marche</h3>
+      <p>Un lieu unique où presque tous les pays se parlent chaque année.</p>
+      <p style="margin-top:10px">Un accord commun depuis 2015 et un réchauffement prévu en baisse.</p></div>
+    <div class="card" data-s="2" style="border-color:var(--c3)"><h3 style="color:var(--c3)">Ce qui bloque</h3>
+      <p>Le consensus, l'absence de sanction, les intérêts nationaux.</p>
+      <p style="margin-top:10px">Des émissions toujours record et l'objectif de 1,5 °C qui s'éloigne.</p></div>
+  </div>
+  <p data-s="3" style="margin-top:30px;font-size:36px;font-weight:700">Les COP ne gouvernent pas le climat : elles <span class="key">organisent la discussion</span>. Elles fixent un cap, mais ne peuvent forcer personne à le suivre.</p>
+  <p data-s="4" class="mute" style="margin-top:22px;font-size:28px"><b style="color:var(--ink)">Ouverture :</b> la suite se joue aussi ailleurs, dans les villes, les entreprises, les tribunaux et chez les citoyens.</p>
+</section>
+
+<!-- 8 -->
+<section class="slide biblio" id="s8" data-title="Bibliographie" data-part="Bibliographie" data-color="#5cc8d7">
+  <div class="kicker"><i></i>Bibliographie</div>
+  <h2 style="font-size:44px;margin-bottom:22px">Nos sources</h2>
+  <p>AGENCE FRANCE-PRESSE. COP30 : le monde adopte un accord a minima au Brésil. In : <i>Connaissance des énergies</i> [en ligne]. 22 novembre 2025 [consulté le 16 novembre 2026]. Disponible à l'adresse : <span class="u">https://www.connaissancedesenergies.org/afp/cop30-le-monde-adopte-un-accord-minima-au-bresil-251122</span></p>
+  <p>AGENCE FRANCE-PRESSE. COP29 : les principaux points de l'accord arraché à Bakou. In : <i>Connaissance des énergies</i> [en ligne]. 24 novembre 2024 [consulté le 16 novembre 2026]. Disponible à l'adresse : <span class="u">https://www.connaissancedesenergies.org/afp/cop29-les-principaux-points-de-laccord-arrache-bakou-241124</span></p>
+  <p>AMNESTY INTERNATIONAL. Quelles sont les conséquences de la politique du président des États-Unis Donald Trump sur l'action climatique mondiale ? In : <i>Amnesty France</i> [en ligne]. Amnesty International, 2026 [consulté le 16 novembre 2026]. Disponible à l'adresse : <span class="u">https://www.amnesty.fr/communiques/quelles-sont-les-consequences-de-la-politique-du-president-des-etats-unis-donald-trump-sur-laction-climatique-mondiale/</span></p>
+  <p>FUTURA. Les scientifiques confirment un dépassement imminent du seuil climatique mondial. In : <i>Futura Sciences</i> [en ligne]. 2025 [consulté le 16 novembre 2026]. Disponible à l'adresse : <span class="u">https://www.futura-sciences.com/planete/actualites/rechauffement-climatique-scientifiques-confirment-depassement-imminent-seuil-climatique-mondial-127283/</span></p>
+  <p>NATIONS UNIES. La COP31 se tiendra du 9 au 20 novembre 2026 à Antalya, en Türkiye. In : <i>Action climat</i> [en ligne]. ONU, 2026 [consulté le 16 novembre 2026]. Disponible à l'adresse : <span class="u">https://www.un.org/fr/climatechange/cop31</span></p>
+  <p>REPORTERRE. En dépit des promesses, la COP30 prise d'assaut par les lobbys du pétrole. In : <i>Reporterre</i> [en ligne]. Novembre 2025 [consulté le 16 novembre 2026]. Disponible à l'adresse : <span class="u">https://reporterre.net/En-depit-des-promesses-la-COP30-prise-d-assaut-par-les-lobbys-du-petrole</span></p>
+  <p class="mute">À compléter : votre manuel d'HGGSP de Terminale (NOM, Prénom. <i>Titre</i>. Éditeur, année).</p>
+</section>
+
+<div id="foot"><span id="plabel"></span><div id="dots"></div><div id="nav"><span id="num"></span><button id="prev" aria-label="Précédent">‹</button><button id="next" aria-label="Suivant">›</button></div></div>
+<div id="bar"><b></b></div>
+<div id="menu"><h2>Aller à…</h2><div class="grid" id="mgrid"></div><p class="mute" style="margin-top:26px">M ou Échap pour fermer</p></div>
+</div>
+
+<script>
+(function(){
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+var stage=$('#stage'),slides=$$('.slide'),cur=0,steps=slides.map(function(){return 0});
+function fit(){var s=Math.min(innerWidth/1600,innerHeight/900);stage.style.transform='translate(-50%,-50%) scale('+s+')';stage.style.transformOrigin='50% 50%';stage.style.left='50%';stage.style.top='50%';stage.style.marginLeft='0'}
+// simpler centring: use transform translate after scale
+function fit2(){var s=Math.min(innerWidth/1600,innerHeight/900);stage.style.left=(innerWidth-1600*s)/2+'px';stage.style.top=(innerHeight-900*s)/2+'px';stage.style.transformOrigin='0 0';stage.style.transform='scale('+s+')'}
+addEventListener('resize',fit2);fit2();
+function maxStep(sl){var m=0;$$('[data-s]',sl).forEach(function(e){m=Math.max(m,+e.dataset.s)});if(sl.id==='s3')m=TL.length;return m}
+var maxes=[];
+// ---------- hemicycles
+function hemi(svg){var rows=[150,190,230,270,310,350,388],tot=rows.reduce(function(a,b){return a+b},0),n=198,out=[],left=n;
+  rows.forEach(function(r,i){var c=i===rows.length-1?left:Math.round(n*r/tot);left-=c;for(var k=0;k<c;k++){var a=Math.PI-(Math.PI*(k+.5)/c);out.push([380+r*Math.cos(a),392-r*Math.sin(a)])}});
+  out.forEach(function(p){var c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',p[0].toFixed(1));c.setAttribute('cy',p[1].toFixed(1));c.setAttribute('r',8);svg.appendChild(c)});
+  return $$('circle',svg)}
+function shuffled(n,seed){var a=[];for(var i=0;i<n;i++)a.push(i);for(i=n-1;i>0;i--){seed=(seed*9301+49297)%233280;var j=Math.floor(seed/233280*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+var h1=hemi($('#hemi1')),h2=hemi($('#hemi2')),ord=shuffled(198,7),ord2=shuffled(198,23);
+var GI={134:'G77 + Chine : environ 134 pays en développement. Ils demandent surtout de l\'argent et du temps.',27:'Union européenne : 27 pays qui parlent d\'une seule voix et poussent pour des textes exigeants.',39:'Petits États insulaires : 39 pays menacés par la montée des mers. Ils veulent aller vite.',198:'198 Parties au total : 197 États et l\'Union européenne.'};
+$$('#groups .chip').forEach(function(b){b.onclick=function(){$$('#groups .chip').forEach(function(x){x.classList.toggle('sel',x===b)});var n=+b.dataset.n,o=n===27?shuffled(198,3):n===39?shuffled(198,11):ord;h1.forEach(function(c){c.classList.remove('hl')});for(var i=0;i<n;i++)(function(i){setTimeout(function(){h1[o[i]].classList.add('hl')},i*4)})(i);$('#ginfo').textContent=GI[n]}});
+// ---------- consensus
+var LV=[null,
+ ['« Chaque pays fait de son mieux »',0,'Personne ne s\'oppose : le texte passe, mais il n\'oblige à rien.'],
+ ['« Triplons les énergies renouvelables d\'ici 2030 »',0,'Tout le monde y gagne : adopté à Dubaï en 2023.'],
+ ['« Éloignons-nous peu à peu des énergies fossiles »',0,'Adopté de justesse à Dubaï en 2023, avec des mots très prudents.'],
+ ['« Fixons un calendrier précis pour sortir du pétrole, du gaz et du charbon »',70,'Les pays producteurs refusent : c\'est ce qui a bloqué à Belém en 2025.'],
+ ['« Interdisons les énergies fossiles, avec des sanctions »',125,'Refus massif : un tel texte n\'a jamais pu être discuté.']];
+function setAmb(v){var L=LV[v];$('#ctext').textContent=L[0];h2.forEach(function(c){c.classList.remove('no');c.classList.add('yes')});for(var i=0;i<L[1];i++){h2[ord2[i]].classList.add('no');h2[ord2[i]].classList.remove('yes')}
+  var vd=$('#verdict');vd.className=L[1]?'ko':'ok';vd.textContent=L[1]?'BLOQUÉ':'ADOPTÉ';$('#cnote').textContent=L[2]}
+$('#amb').oninput=function(){setAmb(+this.value)};setAmb(1);
+// ---------- timeline
+var TL=[
+ [2009,'Copenhague','COP15',['Un échec : pas d\'accord entre tous les pays.','Une seule promesse : 100 milliards de dollars par an pour les pays du Sud.']],
+ [2010,'Cancún','COP16',['L\'objectif de +2 °C maximum est écrit pour la première fois.','Création du Fonds vert pour le climat.']],
+ [2015,'Paris','COP21',['195 pays adoptent le même accord : une première.','Objectif : rester bien en dessous de +2 °C, et si possible +1,5 °C.','Chaque pays fixe ses propres objectifs et doit les améliorer tous les 5 ans.'],1],
+ [2021,'Glasgow','COP26',['Le charbon est cité pour la première fois : il faut le réduire.']],
+ [2023,'Dubaï','COP28',['Premier bilan mondial de l\'accord de Paris.','Appel à s\'éloigner des énergies fossiles.']],
+ [2024,'Bakou','COP29',['300 milliards de dollars par an promis aux pays du Sud d\'ici 2035.']],
+ [2025,'Belém','COP30',['Un accord minimal, sans plan de sortie des énergies fossiles.','L\'aide pour s\'adapter au changement climatique doit tripler.']],
+ [2026,'Antalya','COP31',['Deux semaines et deux jours de prolongation en Turquie.','Fin sans accord final : blocage sur les énergies fossiles.']]];
+var tl=$('#tl'),tb=[];
+TL.forEach(function(t,i){var b=document.createElement('button');b.style.left=(4+i*(92/(TL.length-1)))+'%';b.innerHTML='<small>'+t[2]+'</small><i></i><span>'+t[0]+'<br>'+t[1]+'</span>';if(t[4])b.className='star';b.onclick=function(){steps[3]=i+1;render()};tl.appendChild(b);tb.push(b)});
+function showTL(i){tb.forEach(function(b,k){b.classList.toggle('sel',k===i)});var t=TL[i];$('#tly').textContent=t[0];$('#tlp').textContent=t[2]+' · '+t[1];$('#tll').innerHTML=t[3].map(function(x){return '<li>'+x+'</li>'}).join('');$('#tlfill').style.width=(4+i*(92/(TL.length-1)))+'%'}
+// ---------- dot grids
+function dots(el,n){var h='';for(var i=0;i<n;i++)h+='<i></i>';el.innerHTML=h}dots($('#dg1'),160);dots($('#dg2'),106);
+// ---------- counters
+function count(el){var to=parseFloat(el.dataset.count),dec=+el.dataset.dec||0,t0=performance.now();(function f(t){var k=Math.min(1,(t-t0)/1100),v=to*(1-Math.pow(1-k,3));el.textContent=v.toFixed(dec).replace('.',',');if(k<1)requestAnimationFrame(f)})(t0)}
+// ---------- render
+var dotsEl=$('#dots'),mg=$('#mgrid');
+slides.forEach(function(sl,i){maxes[i]=maxStep(sl);var d=document.createElement('button');d.title=sl.dataset.title;d.onclick=function(){go(i)};dotsEl.appendChild(d);
+  var m=document.createElement('button');m.innerHTML='<span>'+sl.dataset.part+'</span>'+sl.dataset.title;m.onclick=function(){go(i);menu(false)};mg.appendChild(m)});
+function render(){slides.forEach(function(sl,i){sl.classList.toggle('cur',i===cur);sl.classList.toggle('past',i<cur);
+    $$('[data-s]',sl).forEach(function(e){var on=i===cur&&steps[i]>=+e.dataset.s,was=e.classList.contains('on');e.classList.toggle('on',on);
+      if(on&&!was){$$('[data-count]',e).forEach(count);$$('.bars i',e).forEach(function(b){setTimeout(function(){b.style.height=b.dataset.h+'px'},80)})}
+      if(!on)$$('.bars i',e).forEach(function(b){b.style.height=0})})});
+  var sl=slides[cur];stage.style.setProperty('--acc',sl.dataset.color);
+  if(cur===3)showTL(Math.max(0,steps[3]-1));
+  $$('#dots button').forEach(function(d,i){d.classList.toggle('on',i===cur)});
+  $('#plabel').textContent=sl.dataset.part;$('#num').textContent=(cur+1)+' / '+slides.length;
+  var done=0,tot=0;maxes.forEach(function(m,i){tot+=m+1;done+=i<cur?m+1:i===cur?steps[i]+1:0});$('#bar b').style.width=(100*done/tot)+'%';
+  try{history.replaceState(null,'','#'+cur)}catch(e){}}
+function next(){$('#help').style.opacity=0;if(steps[cur]<maxes[cur])steps[cur]++;else if(cur<slides.length-1){cur++;if(cur===3&&steps[3]===0)steps[3]=0}render()}
+function prev(){if(steps[cur]>0)steps[cur]--;else if(cur>0)cur--;render()}
+function go(i){cur=i;render()}
+$('#next').onclick=next;$('#prev').onclick=prev;
+function menu(v){$('#menu').classList.toggle('show',v===undefined?!$('#menu').classList.contains('show'):v)}
+// ---------- clock
+var t0=null,tick=null,ck=$('#clock');
+function clock(){if(tick){clearInterval(tick);tick=null;ck.classList.remove('show');return}t0=Date.now();ck.classList.add('show');ck.className='show';ck.textContent='00:00';
+  tick=setInterval(function(){var s=Math.floor((Date.now()-t0)/1000),m=Math.floor(s/60);ck.textContent=(m<10?'0':'')+m+':'+(s%60<10?'0':'')+s%60;ck.classList.toggle('warn',s>=540&&s<600);ck.classList.toggle('over',s>=600)},500)}
+addEventListener('keydown',function(e){if(e.target.tagName==='INPUT'&&(e.key==='ArrowLeft'||e.key==='ArrowRight'))return;
+  var k=e.key;if(k==='ArrowRight'||k===' '||k==='PageDown'||k==='Enter'||k==='ArrowDown'){e.preventDefault();next()}
+  else if(k==='ArrowLeft'||k==='PageUp'||k==='Backspace'||k==='ArrowUp'){e.preventDefault();prev()}
+  else if(k==='m'||k==='M')menu();else if(k==='Escape')menu(false);
+  else if(k==='t'||k==='T')clock();
+  else if(k==='f'||k==='F'){if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen()}
+  else if(k==='Home')go(0);else if(k==='End')go(slides.length-1)});
+var tx=null;addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});
+addEventListener('touchend',function(e){if(tx===null)return;var d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>60){d<0?next():prev()}tx=null});
+var h=parseInt(location.hash.slice(1),10);if(h>=0&&h<slides.length){cur=h;if(/full/.test(location.hash))steps[cur]=maxes[cur]}
+render();
+// ---------- background particles (rising heat)
+var cv=$('#fx'),cx=cv.getContext('2d'),P=[];for(var i=0;i<70;i++)P.push({x:Math.random()*1600,y:Math.random()*900,r:1+Math.random()*2.5,v:.15+Math.random()*.45,a:.15+Math.random()*.4});
+(function loop(){cx.clearRect(0,0,1600,900);var col=getComputedStyle(stage).getPropertyValue('--acc').trim()||'#5cc8d7';cx.fillStyle=col;
+  P.forEach(function(p){p.y-=p.v;p.x+=Math.sin(p.y/60)*.25;if(p.y<-10){p.y=910;p.x=Math.random()*1600}cx.globalAlpha=p.a;cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.3);cx.fill()});requestAnimationFrame(loop)})();
+})();
+</script>
+</body>
+</html>
